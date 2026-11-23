@@ -6,21 +6,21 @@
   "BEG": {
     "TransactionSetPurposeCode_01": "00",
     "PurchaseOrderTypeCode_02": "SA",
-    "PurchaseOrderNumber_03": "XX-1234",
-    "Date_05": "20170301",
+    "PurchaseOrderNumber_03": "XW-7847",
+    "Date_05": "20250301",
     "AcknowledgmentType_07": "NA"
   },
   "PER": [
     {
       "ContactFunctionCode_01": "BD",
-      "Name_02": "ED SMITH",
+      "Name_02": "FELIX HARPER",
       "CommunicationNumberQualifier_03": "TE",
-      "CommunicationNumber_04": "8001234567"
+      "CommunicationNumber_04": "7205557180"
     }
   ],
   "TAX": [
     {
-      "TaxIdentificationNumber_01": "53247765",
+      "TaxIdentificationNumber_01": "42565784",
       "LocationQualifier_02": "SP",
       "LocationIdentifier_03": "CA",
       "TaxExemptCode_12": "9"
@@ -30,17 +30,17 @@
     {
       "N1": {
         "EntityIdentifierCode_01": "BY",
-        "Name_02": "ABC AEROSPACE",
+        "Name_02": "COPPERLINE MANUFACTURING",
         "IdentificationCodeQualifier_03": "9",
-        "IdentificationCode_04": "1234567890101"
+        "IdentificationCode_04": "3790178823833"
       },
-      "N2": [ { "Name_01": "AIRCRAFT DIVISION" } ],
-      "N3": [ { "AddressInformation_01": "2000 JET BLVD" } ],
+      "N2": [ { "Name_01": "KESTREL AEROSTRUCTURES" } ],
+      "N3": [ { "AddressInformation_01": "88 FOUNDRY ROW" } ],
       "N4": [
         {
-          "CityName_01": "FIGHTER TOWN",
+          "CityName_01": "ASHLAND",
           "StateorProvinceCode_02": "CA",
-          "PostalCode_03": "98898"
+          "PostalCode_03": "98710"
         }
       ]
     }
@@ -54,7 +54,7 @@
         "UnitPrice_04": "36",
         "BasisofUnitPriceCode_05": "PE",
         "ProductServiceIDQualifier_06": "MG",
-        "ProductServiceID_07": "XYZ-1234"
+        "ProductServiceID_07": "SKC-0726"
       },
       "MEA": [
         {
@@ -71,7 +71,7 @@
             "Quantity_01": "25",
             "UnitorBasisforMeasurementCode_02": "EA",
             "DateTimeQualifier_05": "106",
-            "Date_06": "20170615"
+            "Date_06": "20250615"
           }
         }
       ]

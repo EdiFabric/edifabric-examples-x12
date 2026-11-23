@@ -65,7 +65,6 @@ namespace EdiFabric.Examples.X12.T271
 
         /// <summary>
         /// Builds generic response.
-        /// Original from http://www.x12.org/examples/005010X279/subscriber-who-is-also-the-patient/response-to-generic-request-by-clinic-for-patient-(subscriber)-eligibility/
         /// </summary>
         static TS271 BuildGenericResponse(string controlNumber)
         {
@@ -81,14 +80,14 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Hierarchical Structure Code = 0022 (Information Source, Information Receiver, Subscriber, Dependent)
             //  Transaction Set Purpose Code = 11(Response) Identification
-            //  Reference Identification = 10001234
-            //  Date = 20060501(May 1, 2006)
+            //  Reference Identification = 66859612
+            //  Date = 20250501(May 1, 2025)
             //  Time = 1:19 PM
             result.BHT_BeginningOfHierarchicalTransaction = new BHT_BeginningOfHierarchicalTransaction_2();
             result.BHT_BeginningOfHierarchicalTransaction.HierarchicalStructureCode_01 = "0022";
             result.BHT_BeginningOfHierarchicalTransaction.TransactionSetPurposeCode_02 = "11";
-            result.BHT_BeginningOfHierarchicalTransaction.SubmitterTransactionIdentifier_03 = "10001234";
-            result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationDate_04 = "20060501";
+            result.BHT_BeginningOfHierarchicalTransaction.SubmitterTransactionIdentifier_03 = "66859612";
+            result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationDate_04 = "20250501";
             result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationTime_05 = "1319";
 
             //  Repeating 2000A Loops
@@ -111,19 +110,19 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Entity Identifier Code = PR (Payer)
             //  Entity Type Qualifier = 2(Non - person)
-            //  Last Name = ABC Company
+            //  Last Name = Northwind Health Plan
             //  First Name = *not used
             //  Middle Name = *not used
             //  Name Prefix = *not used
             //  Name Suffix = *not used
             //  Identification Code Qualifier = PI(Payer Identification)
-            //  Identification Code = 842610001
+            //  Identification Code = 607190339
             loop2000A.Loop2100A.NM1_InformationSourceName = new NM1_InformationSourceName();
             loop2000A.Loop2100A.NM1_InformationSourceName.EntityIdentifierCode_01 = "PR";
             loop2000A.Loop2100A.NM1_InformationSourceName.EntityTypeQualifier_02 = "2";
-            loop2000A.Loop2100A.NM1_InformationSourceName.ResponseContactLastorOrganizationName_03 = "ABC COMPANY";
+            loop2000A.Loop2100A.NM1_InformationSourceName.ResponseContactLastorOrganizationName_03 = "NORTHWIND HEALTH PLAN";
             loop2000A.Loop2100A.NM1_InformationSourceName.IdentificationCodeQualifier_08 = "PI";
-            loop2000A.Loop2100A.NM1_InformationSourceName.ResponseContactIdentifier_09 = "842610001";
+            loop2000A.Loop2100A.NM1_InformationSourceName.ResponseContactIdentifier_09 = "607190339";
 
             //  End 2100A Loop
 
@@ -148,19 +147,19 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Entity Identifier Code = 1P (Provider)
             //  Entity Type Qualifier = 2(Non - Person Entity)
-            //  Last Name = Bone and Joint Clinic
+            //  Last Name = Lakeview Family Clinic
             //  First Name = *not used
             //  Middle Name = *not used
             //  Name Prefix = *not used
             //  Name Suffix = *not used
             //  Identification Code Qualifier = SV(Service Provider Number)
-            //  Identification Code = 2000035
+            //  Identification Code = 3027484
             loop2000B.Loop2100B.NM1_InformationReceiverName = new NM1_InformationReceiverName_2();
             loop2000B.Loop2100B.NM1_InformationReceiverName.EntityIdentifierCode_01 = "1P";
             loop2000B.Loop2100B.NM1_InformationReceiverName.EntityTypeQualifier_02 = "2";
-            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactLastorOrganizationName_03 = "BONE AND JOINT CLINIC";
+            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactLastorOrganizationName_03 = "LAKEVIEW FAMILY CLINIC";
             loop2000B.Loop2100B.NM1_InformationReceiverName.IdentificationCodeQualifier_08 = "SV";
-            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactIdentifier_09 = "2000035";
+            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactIdentifier_09 = "3027484";
 
             //  End 2100B Loop
 
@@ -185,12 +184,12 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Trace Type Code = 2 (Referenced Transaction Trace Number)
             //  Reference Identification = 93175 - 012547
-            //  Originating Company Identifier = 9877281234
+            //  Originating Company Identifier = 9369861535
             //  Reference Identification = *not used
             var trn = new TRN_DependentTraceNumber_2();
             trn.TraceTypeCode_01 = "2";
-            trn.CurrentTransactionTraceNumber_02 = "93175-012547";
-            trn.OriginatingCompanyIdentifier_03 = "9877281234";
+            trn.CurrentTransactionTraceNumber_02 = "10044-298242";
+            trn.OriginatingCompanyIdentifier_03 = "9369861535";
             loop2000C1.TRN_SubscriberTraceNumber.Add(trn);
 
             //  Begin 2100C Loop
@@ -198,41 +197,41 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Entity Identifier Code = IL (Insured or Subscriber)
             //  Entity Type Qualifier = 1(Person)
-            //  Last Name = Smith
-            //  First Name = John
+            //  Last Name = Harper
+            //  First Name = Marco
             //  Middle Name = *not used
             //  Name Prefix = *not used
             //  Name Suffix = *not used
             //  Identification Code Qualifier = MI(Member Identification)
-            //  Identification Code = 123456789
+            //  Identification Code = 804034465
             loop2000C1.Loop2100C.NM1_SubscriberName = new NM1_SubscriberName();
             loop2000C1.Loop2100C.NM1_SubscriberName.EntityIdentifierCode_01 = "IL";
             loop2000C1.Loop2100C.NM1_SubscriberName.EntityTypeQualifier_02 = "1";
-            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "SMITH";
-            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactFirstName_04 = "JOHN";
+            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "HARPER";
+            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactFirstName_04 = "MARCO";
             loop2000C1.Loop2100C.NM1_SubscriberName.IdentificationCodeQualifier_08 = "MI";
-            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactIdentifier_09 = "123456789";
+            loop2000C1.Loop2100C.NM1_SubscriberName.ResponseContactIdentifier_09 = "804034465";
 
-            //  Address Information = 15197 BROADWAY AVENUE
-            //  Address Information = APT 215
+            //  Address Information = 418 ORCHARD LANE
+            //  Address Information = SUITE 210
             loop2000C1.Loop2100C.N3_SubscriberAddress = new N3_AdditionalPatientInformationContactAddress();
-            loop2000C1.Loop2100C.N3_SubscriberAddress.ResponseContactAddressLine_01 = "15197 BROADWAY AVENUE";
-            loop2000C1.Loop2100C.N3_SubscriberAddress.ResponseContactAddressLine_02 = "APT 215";
+            loop2000C1.Loop2100C.N3_SubscriberAddress.ResponseContactAddressLine_01 = "418 ORCHARD LANE";
+            loop2000C1.Loop2100C.N3_SubscriberAddress.ResponseContactAddressLine_02 = "SUITE 210";
 
-            //  City = KANSAS CITY
+            //  City = SPRINGFIELD
             //  State or Prov Code = MO
-            //  Postal Code = 64108
+            //  Postal Code = 64421
             loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode = new N4_AdditionalPatientInformationContactCity();
-            loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode.AdditionalPatientInformationContactCityName_01 = "KANSAS CITY";
+            loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode.AdditionalPatientInformationContactCityName_01 = "SPRINGFIELD";
             loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode.AdditionalPatientInformationContactStateCode_02 = "MO";
-            loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode.AdditionalPatientInformationContactPostalZoneorZIPCode_03 = "64108";
+            loop2000C1.Loop2100C.N4_SubscriberCity_State_ZIPCode.AdditionalPatientInformationContactPostalZoneorZIPCode_03 = "64421";
 
             //  Date Time Period Format = D8 (Date Expressed in Format CCYYMMDD)
-            //  Date Time Period = 19630519
+            //  Date Time Period = 19820519
             //  Gender Code = M(Male)
             loop2000C1.Loop2100C.DMG_SubscriberDemographicInformation = new DMG_DependentDemographicInformation_2();
             loop2000C1.Loop2100C.DMG_SubscriberDemographicInformation.DateTimePeriodFormatQualifier_01 = "D8";
-            loop2000C1.Loop2100C.DMG_SubscriberDemographicInformation.DependentBirthDate_02 = "19630519";
+            loop2000C1.Loop2100C.DMG_SubscriberDemographicInformation.DependentBirthDate_02 = "19820519";
             loop2000C1.Loop2100C.DMG_SubscriberDemographicInformation.DependentGenderCode_03 = "M";
 
             //  Repeating DTP
@@ -240,11 +239,11 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Date/Time Qualifier = 346 (Plan Begin)
             //  Date Time Period Format Qualifier D8(Dates Expressed in Format CCYYMMDD)
-            //  Date Time Period = 20060101(January 1, 2006)
+            //  Date Time Period = 20250101(January 1, 2025)
             var dtp = new DTP_EligibilityOrBenefitDate();
             dtp.DateTimeQualifier_01 = "346";
             dtp.DateTimePeriodFormatQualifier_02 = "D8";
-            dtp.DateTimePeriod_03 = "20060101";
+            dtp.DateTimePeriod_03 = "20250101";
             loop2000C1.Loop2100C.DTP_SubscriberDate.Add(dtp);
 
             //  Repeating 2110C Loops
@@ -382,20 +381,20 @@ namespace EdiFabric.Examples.X12.T271
 
             //  Entity Identifier Code = P3 (Primary Care Provider)
             //  Entity Type Qualifier = 1(Person)
-            //  Last Name = Jones
-            //  First Name = Marcus
+            //  Last Name = Nguyen
+            //  First Name = Priya
             //  Middle Name = *not used
             //  Name Prefix = *not used
             //  Name Suffix = *not used
             //  Identification Code Qualifier = SV Service Provider Number
-            //  Identification Code = 0202034
+            //  Identification Code = 6200736
             loop2120C.NM1_SubscriberBenefitRelatedEntityName = new NM1_DependentBenefitRelatedEntityName();
             loop2120C.NM1_SubscriberBenefitRelatedEntityName.EntityIdentifierCode_01 = "P3";
             loop2120C.NM1_SubscriberBenefitRelatedEntityName.EntityTypeQualifier_02 = "1";
-            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactLastorOrganizationName_03 = "JONES";
-            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactFirstName_04 = "MARCUS";
+            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactLastorOrganizationName_03 = "NGUYEN";
+            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactFirstName_04 = "PRIYA";
             loop2120C.NM1_SubscriberBenefitRelatedEntityName.IdentificationCodeQualifier_08 = "SV";
-            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactIdentifier_09 = "0202034";
+            loop2120C.NM1_SubscriberBenefitRelatedEntityName.ResponseContactIdentifier_09 = "6200736";
 
             //  End 2110C Loop
             loop2110C5.LoopLS.Loop2120C.Add(loop2120C);
@@ -409,7 +408,7 @@ namespace EdiFabric.Examples.X12.T271
             //  End 2110C Loop 5
             loop2000C1.Loop2100C.Loop2110C.Add(loop2110C5);
 
-            //  End 2100C Loop            
+            //  End 2100C Loop
 
             //  End 2000C Loop 1
             loop2000B.Loop2000C.Add(loop2000C1);

@@ -65,23 +65,16 @@ namespace EdiFabric.Examples.X12.T820
 
         /// <summary>
         /// Build payment order.
-        /// Original from http://www.x12.org/examples/005010X218/summary-bill-payment/
         /// </summary>
         static TS820 BuildPaymentOrder(string controlNumber)
         {
             var result = new TS820();
 
-            //  Beginning of an 820 transaction set, Control number = 0001.
             result.ST = new ST();
             result.ST.TransactionSetIdentifierCode_01 = "820";
             result.ST.TransactionSetControlNumber_02 = controlNumber.PadLeft(9, '0');
             result.ST.ImplementationConventionPreference_03 = "005010X218";
 
-            //  Financial institution to include the remittance information with the payment of $19000 using a credit ACH CTX formatted payment. 
-            //  The premium payer's bank transit routing number is 999999992 and their bank account is 12345678. 
-            //  The premium payer's Tax ID with a leading 1 is 1030449999. 
-            //  The premium receiver's bank transit routing number is 199999999 and their bank account is 98765. 
-            //  The payment effective date is May 16, 2007.
             result.BPR_FinancialInformation = new BPR_FinancialInformation();
             result.BPR_FinancialInformation.TransactionHandlingCode_01 = "C";
             result.BPR_FinancialInformation.TotalPremiumPaymentAmount_02 = "19000";
@@ -89,30 +82,27 @@ namespace EdiFabric.Examples.X12.T820
             result.BPR_FinancialInformation.PaymentMethodCode_04 = "ACH";
             result.BPR_FinancialInformation.PaymentFormatCode_05 = "CTX";
             result.BPR_FinancialInformation.DepositoryFinancialInstitutionDFIIdentificationNumberQualifier_06 = "01";
-            result.BPR_FinancialInformation.OriginatingDepositoryFinancialInstitutionDFIIdentifier_07 = "999999992";
+            result.BPR_FinancialInformation.OriginatingDepositoryFinancialInstitutionDFIIdentifier_07 = "155746469";
             result.BPR_FinancialInformation.AccountNumberQualifier_08 = "DA";
-            result.BPR_FinancialInformation.SenderBankAccountNumber_09 = "12345678";
-            result.BPR_FinancialInformation.PayerIdentifier_10 = "1030449999";
+            result.BPR_FinancialInformation.SenderBankAccountNumber_09 = "89642975";
+            result.BPR_FinancialInformation.PayerIdentifier_10 = "1528943057";
             result.BPR_FinancialInformation.DepositoryFinancialInstitutionDFIIdentificationNumberQualifier_12 = "01";
-            result.BPR_FinancialInformation.ReceivingDepositoryFinancialInstitutionDFIIdentifier_13 = "199999999";
+            result.BPR_FinancialInformation.ReceivingDepositoryFinancialInstitutionDFIIdentifier_13 = "838998051";
             result.BPR_FinancialInformation.AccountNumberQualifier_14 = "DA";
-            result.BPR_FinancialInformation.ReceiverBankAccountNumber_15 = "98765";
-            result.BPR_FinancialInformation.CheckIssueorEFTEffectiveDate_16 = "20070516";
+            result.BPR_FinancialInformation.ReceiverBankAccountNumber_15 = "72529";
+            result.BPR_FinancialInformation.CheckIssueorEFTEffectiveDate_16 = "20250516";
 
-            //  Reassociation Key provides a sender unique trace number "12345", and the sender's Tax ID number preceded by a 1. 
-            //  This Key is included in case the sending trace number is duplicated by another sender.
             result.TRN_ReassociationTraceNumber = new TRN_ReassociationTraceNumber();
             result.TRN_ReassociationTraceNumber.TraceTypeCode_01 = "1";
-            result.TRN_ReassociationTraceNumber.CurrentTransactionTraceNumber_02 = "12345";
-            result.TRN_ReassociationTraceNumber.OriginatingCompanyIdentifier_03 = "1030449999";
+            result.TRN_ReassociationTraceNumber.CurrentTransactionTraceNumber_02 = "73302";
+            result.TRN_ReassociationTraceNumber.OriginatingCompanyIdentifier_03 = "1528943057";
 
             //  Repeating REF
             result.REF_PremiumReceiversIdentificationKey = new List<REF_PremiumReceiversIdentificationKey>();
 
-            //  The master account number is 12345.
             var ref1 = new REF_PremiumReceiversIdentificationKey();
             ref1.ReferenceIdentificationQualifier_01 = "14";
-            ref1.MemberGrouporPolicyNumber_02 = "12345";
+            ref1.MemberGrouporPolicyNumber_02 = "73302";
             result.REF_PremiumReceiversIdentificationKey.Add(ref1);
 
             //  Occurrence of N1 Loops in any order
@@ -121,24 +111,22 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 1000A Loop
             result.AllN1.Loop1000A = new Loop_1000A_820();
 
-            //  The premium receiver's name (DEF HEALTH CARE INC) and federal Tax ID number (012222222).
             result.AllN1.Loop1000A.N1_PremiumReceiver_Name = new N1_PremiumReceiver();
             result.AllN1.Loop1000A.N1_PremiumReceiver_Name.EntityIdentifierCode_01 = "PE";
-            result.AllN1.Loop1000A.N1_PremiumReceiver_Name.PremiumPayerName_02 = "DEF HEALTH CARE INC.";
+            result.AllN1.Loop1000A.N1_PremiumReceiver_Name.PremiumPayerName_02 = "HIGHLAND HEALTH PLAN";
             result.AllN1.Loop1000A.N1_PremiumReceiver_Name.IdentificationCodeQualifier_03 = "FI";
-            result.AllN1.Loop1000A.N1_PremiumReceiver_Name.IntermediaryBankIdentifier_04 = "012222222";
+            result.AllN1.Loop1000A.N1_PremiumReceiver_Name.IntermediaryBankIdentifier_04 = "621468859";
 
             //  End 1000A Loop
 
             //  Begin 1000B Loop
             result.AllN1.Loop1000B = new Loop_1000B_820();
 
-            //  The premium payer's name (ABC PLASTICS) and federal tax ID number (123456789).
             result.AllN1.Loop1000B.N1_PremiumPayer_Name = new N1_PremiumPayer();
             result.AllN1.Loop1000B.N1_PremiumPayer_Name.EntityIdentifierCode_01 = "PR";
-            result.AllN1.Loop1000B.N1_PremiumPayer_Name.PremiumPayerName_02 = "ABC PLASTICS";
+            result.AllN1.Loop1000B.N1_PremiumPayer_Name.PremiumPayerName_02 = "GRANITE PLASTICS CO";
             result.AllN1.Loop1000B.N1_PremiumPayer_Name.IdentificationCodeQualifier_03 = "FI";
-            result.AllN1.Loop1000B.N1_PremiumPayer_Name.IntermediaryBankIdentifier_04 = "123456789";
+            result.AllN1.Loop1000B.N1_PremiumPayer_Name.IntermediaryBankIdentifier_04 = "804034465";
 
             //  End 1000B Loop
 
@@ -148,13 +136,11 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2000A Loop
             result.AllENT.Loop2000A = new Loop_2000A_820();
 
-            //  Start of detail loop. Identifies this is a corporate entity item (summary bill payment). 
-            //  The premium payer's federal tax ID number (123456789).
             result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance = new ENT_OrganizationSummaryRemittance();
             result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance.AssignedNumber_01 = "1";
             result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance.EntityIdentifierCode_02 = "2L";
             result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance.IdentificationCodeQualifier_03 = "FI";
-            result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance.ReceiversIndividualIdentifier_04 = "123456789";
+            result.AllENT.Loop2000A.ENT_OrganizationSummaryRemittance.ReceiversIndividualIdentifier_04 = "804034465";
 
             //  Repeating 2300 Loops
             result.AllENT.Loop2000A.Loop2300A = new List<Loop_2300A_820>();
@@ -162,17 +148,15 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2300A Loop 1
             var loop23001 = new Loop_2300A_820();
 
-            //  The invoice being paid 970501001 (major medical).The amount being paid to this invoice ($16500).
             loop23001.RMR_OrganizationSummaryRemittanceDetail = new RMR_OrganizationSummaryRemittanceDetail();
             loop23001.RMR_OrganizationSummaryRemittanceDetail.ReferenceIdentificationQualifier_01 = "IK";
-            loop23001.RMR_OrganizationSummaryRemittanceDetail.InsuranceRemittanceReferenceNumber_02 = "970501001";
+            loop23001.RMR_OrganizationSummaryRemittanceDetail.InsuranceRemittanceReferenceNumber_02 = "720374835";
             loop23001.RMR_OrganizationSummaryRemittanceDetail.PaymentActionCode_03 = "PI";
             loop23001.RMR_OrganizationSummaryRemittanceDetail.DetailPremiumPaymentAmount_04 = "16500";
 
             //  Begin 2310A Loop
             loop23001.Loop2310A = new Loop_2310A_820();
 
-            //  Start of required member counts under a summary RMR item.
             loop23001.Loop2310A.IT1_SummaryLineItem = new IT1_SummaryLineItem();
             loop23001.Loop2310A.IT1_SummaryLineItem.LineItemControlNumber_01 = "1";
 
@@ -182,7 +166,6 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2315A Loop 1
             var loop2315a1 = new Loop_2315A_820();
 
-            //  Five of the 80 employees have individual coverage.
             loop2315a1.SLN_MemberCount = new SLN_MemberCount();
             loop2315a1.SLN_MemberCount.LineItemControlNumber_01 = "1";
             loop2315a1.SLN_MemberCount.InformationOnlyIndicator_03 = "O";
@@ -196,7 +179,6 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2315A Loop 2
             var loop2315a2 = new Loop_2315A_820();
 
-            //  Seventy-five of the 80 employees have family coverage.
             loop2315a2.SLN_MemberCount = new SLN_MemberCount();
             loop2315a2.SLN_MemberCount.LineItemControlNumber_01 = "2";
             loop2315a2.SLN_MemberCount.InformationOnlyIndicator_03 = "O";
@@ -215,17 +197,15 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2300A Loop 2
             var loop23002 = new Loop_2300A_820();
 
-            //  The invoice being paid 970501002 (disability). The amount being paid to this invoice ($2500).
             loop23002.RMR_OrganizationSummaryRemittanceDetail = new RMR_OrganizationSummaryRemittanceDetail();
             loop23002.RMR_OrganizationSummaryRemittanceDetail.ReferenceIdentificationQualifier_01 = "IK";
-            loop23002.RMR_OrganizationSummaryRemittanceDetail.InsuranceRemittanceReferenceNumber_02 = "970501002";
+            loop23002.RMR_OrganizationSummaryRemittanceDetail.InsuranceRemittanceReferenceNumber_02 = "664238558";
             loop23002.RMR_OrganizationSummaryRemittanceDetail.PaymentActionCode_03 = "PI";
             loop23002.RMR_OrganizationSummaryRemittanceDetail.DetailPremiumPaymentAmount_04 = "250";
 
             //  Begin 2310A Loop
             loop23002.Loop2310A = new Loop_2310A_820();
 
-            //  Start of required member counts under a summary RMR item.
             loop23002.Loop2310A.IT1_SummaryLineItem = new IT1_SummaryLineItem();
             loop23002.Loop2310A.IT1_SummaryLineItem.LineItemControlNumber_01 = "1";
 
@@ -235,7 +215,6 @@ namespace EdiFabric.Examples.X12.T820
             //  Begin 2315A Loop 1
             var loop2315a3 = new Loop_2315A_820();
 
-            //  Twenty-five employees have disability coverage.
             loop2315a3.SLN_MemberCount = new SLN_MemberCount();
             loop2315a3.SLN_MemberCount.LineItemControlNumber_01 = "1";
             loop2315a3.SLN_MemberCount.InformationOnlyIndicator_03 = "O";

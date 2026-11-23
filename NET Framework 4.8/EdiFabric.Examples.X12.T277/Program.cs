@@ -65,16 +65,9 @@ namespace EdiFabric.Examples.X12.T277
 
         /// <summary>
         /// Builds response transmission.
-        /// Original from http://www.x12.org/examples/005010X212/claim-level-status/x212-277-claim-response/
         /// Claim 1
-        /// Response: ABC Insurance assigned a payer claim control number of 05347006051 to Mr. Smith's claim. 
-        /// The claim was pending waiting on additional information that had already been requested.
         /// Claim 2
-        /// Response: ABC Insurance assigned a payer claim control number of 0529675341 to Mrs. Jones' claim. 
-        /// The claim completed adjudication and is awaiting the payment cycle.
         /// Claim 3
-        /// Response: ABC Insurance assigned a payer internal control number of 051681010827 to Joseph Mann's claim.
-        /// The service was denied because the dependent was not eligible for benefits at the time of service.
         /// </summary>
         static TS277 BuildResponseTransmission(string controlNumber)
         {
@@ -88,8 +81,8 @@ namespace EdiFabric.Examples.X12.T277
             result.BHT_BeginningOfHierarchicalTransaction = new BHT_BeginningOfHierarchicalTransaction_4();
             result.BHT_BeginningOfHierarchicalTransaction.HierarchicalStructureCode_01 = "0010";
             result.BHT_BeginningOfHierarchicalTransaction.TransactionSetPurposeCode_02 = "08";
-            result.BHT_BeginningOfHierarchicalTransaction.SubmitterTransactionIdentifier_03 = "277X212";
-            result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationDate_04 = "20050916";
+            result.BHT_BeginningOfHierarchicalTransaction.SubmitterTransactionIdentifier_03 = "319Z202";
+            result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationDate_04 = "20250916";
             result.BHT_BeginningOfHierarchicalTransaction.TransactionSetCreationTime_05 = "0810";
             result.BHT_BeginningOfHierarchicalTransaction.TransactionTypeCode_06 = "DG";
 
@@ -110,9 +103,9 @@ namespace EdiFabric.Examples.X12.T277
             loop2000A.Loop2100A.NM1_PayerName = new NM1_OtherPayerName();
             loop2000A.Loop2100A.NM1_PayerName.EntityIdentifierCode_01 = "PR";
             loop2000A.Loop2100A.NM1_PayerName.EntityTypeQualifier_02 = "2";
-            loop2000A.Loop2100A.NM1_PayerName.ResponseContactLastorOrganizationName_03 = "ABC INSURANCE";
+            loop2000A.Loop2100A.NM1_PayerName.ResponseContactLastorOrganizationName_03 = "CEDAR MUTUAL INSURANCE";
             loop2000A.Loop2100A.NM1_PayerName.IdentificationCodeQualifier_08 = "PI";
-            loop2000A.Loop2100A.NM1_PayerName.ResponseContactIdentifier_09 = "12345";
+            loop2000A.Loop2100A.NM1_PayerName.ResponseContactIdentifier_09 = "73302";
 
             //  End 2100A Loop
 
@@ -134,9 +127,9 @@ namespace EdiFabric.Examples.X12.T277
             loop2000B.Loop2100B.NM1_InformationReceiverName = new NM1_InformationReceiverName_3();
             loop2000B.Loop2100B.NM1_InformationReceiverName.EntityIdentifierCode_01 = "41";
             loop2000B.Loop2100B.NM1_InformationReceiverName.EntityTypeQualifier_02 = "2";
-            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactLastorOrganizationName_03 = "XYZ SERVICE";
+            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactLastorOrganizationName_03 = "CLEARPATH BILLING";
             loop2000B.Loop2100B.NM1_InformationReceiverName.IdentificationCodeQualifier_08 = "46";
-            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactIdentifier_09 = "X67E";
+            loop2000B.Loop2100B.NM1_InformationReceiverName.ResponseContactIdentifier_09 = "G08F";
 
             //  End 2100B Loop
 
@@ -161,9 +154,9 @@ namespace EdiFabric.Examples.X12.T277
             loop2100C.NM1_ProviderName = new NM1_ProviderName();
             loop2100C.NM1_ProviderName.EntityIdentifierCode_01 = "1P";
             loop2100C.NM1_ProviderName.EntityTypeQualifier_02 = "2";
-            loop2100C.NM1_ProviderName.ResponseContactLastorOrganizationName_03 = "HOME HOSPITAL";
+            loop2100C.NM1_ProviderName.ResponseContactLastorOrganizationName_03 = "RIVERSIDE MEDICAL CENTER";
             loop2100C.NM1_ProviderName.IdentificationCodeQualifier_08 = "XX";
-            loop2100C.NM1_ProviderName.ResponseContactIdentifier_09 = "1666666661";
+            loop2100C.NM1_ProviderName.ResponseContactIdentifier_09 = "1387146961";
 
             //  End 2100C Loop
             loop2000C1.Loop2100C.Add(loop2100C);
@@ -186,10 +179,10 @@ namespace EdiFabric.Examples.X12.T277
             loop2000D1.Loop2100D.NM1_SubscriberName = new NM1_SubscriberName_2();
             loop2000D1.Loop2100D.NM1_SubscriberName.EntityIdentifierCode_01 = "IL";
             loop2000D1.Loop2100D.NM1_SubscriberName.EntityTypeQualifier_02 = "1";
-            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "SMITH";
-            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "FRED";
+            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "HARPER";
+            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "DANIEL";
             loop2000D1.Loop2100D.NM1_SubscriberName.IdentificationCodeQualifier_08 = "MI";
-            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "123456789A";
+            loop2000D1.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "873238322C";
 
             //  End 2100D Loop
 
@@ -201,7 +194,7 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D.TRN_ClaimStatusTrackingNumber = new TRN_ClaimStatusTrackingNumber_2();
             loop2200D.TRN_ClaimStatusTrackingNumber.TraceTypeCode_01 = "2";
-            loop2200D.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "ABCXYZ1";
+            loop2200D.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "MIICQK8";
 
             //  Repeating STC
             loop2200D.STC_ClaimLevelStatusInformation = new List<STC_ClaimLevelStatusInformation>();
@@ -210,7 +203,7 @@ namespace EdiFabric.Examples.X12.T277
             stc1.HealthCareClaimStatus_01 = new C043_HealthCareClaimStatus();
             stc1.HealthCareClaimStatus_01.HealthCareClaimStatusCategoryCode_01 = "P3";
             stc1.HealthCareClaimStatus_01.StatusCode_02 = "317";
-            stc1.Date_02 = "20050913";
+            stc1.Date_02 = "20250913";
             stc1.TotalSubmittedChargesForUnitWork_04 = "8513.88";
             loop2200D.STC_ClaimLevelStatusInformation.Add(stc1);
 
@@ -219,7 +212,7 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D.AllREF.REF_PayerClaimControlNumber = new REF_PayerClaimControlNumber();
             loop2200D.AllREF.REF_PayerClaimControlNumber.ReferenceIdentificationQualifier_01 = "1K";
-            loop2200D.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "05347006051";
+            loop2200D.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "75689935651";
 
             loop2200D.AllREF.REF_InstitutionalBillTypeIdentification = new REF_InstitutionalBillTypeIdentification();
             loop2200D.AllREF.REF_InstitutionalBillTypeIdentification.ReferenceIdentificationQualifier_01 = "BLT";
@@ -227,12 +220,12 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D.AllREF.REF_PatientControlNumber = new REF_PatientControlNumber();
             loop2200D.AllREF.REF_PatientControlNumber.ReferenceIdentificationQualifier_01 = "EJ";
-            loop2200D.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "SM123456";
+            loop2200D.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "EM897178";
 
             loop2200D.DTP_ClaimServiceDate = new DTP_ClaimLevelServiceDate();
             loop2200D.DTP_ClaimServiceDate.DateTimeQualifier_01 = "472";
             loop2200D.DTP_ClaimServiceDate.DateTimePeriodFormatQualifier_02 = "RD8";
-            loop2200D.DTP_ClaimServiceDate.DateTimePeriod_03 = "20050831-20050906";
+            loop2200D.DTP_ClaimServiceDate.DateTimePeriod_03 = "20250831-20250906";
 
             //  End 2200D Loop
             loop2000D1.Loop2200D.Add(loop2200D);
@@ -255,10 +248,10 @@ namespace EdiFabric.Examples.X12.T277
             loop2000D2.Loop2100D.NM1_SubscriberName = new NM1_SubscriberName_2();
             loop2000D2.Loop2100D.NM1_SubscriberName.EntityIdentifierCode_01 = "IL";
             loop2000D2.Loop2100D.NM1_SubscriberName.EntityTypeQualifier_02 = "1";
-            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "JONES";
-            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "MARY";
+            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "NGUYEN";
+            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "AISHA";
             loop2000D2.Loop2100D.NM1_SubscriberName.IdentificationCodeQualifier_08 = "MI";
-            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "234567890A";
+            loop2000D2.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "978513080B";
 
             //  End 2100D Loop
 
@@ -270,7 +263,7 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D2.TRN_ClaimStatusTrackingNumber = new TRN_ClaimStatusTrackingNumber_2();
             loop2200D2.TRN_ClaimStatusTrackingNumber.TraceTypeCode_01 = "2";
-            loop2200D2.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "ABCXYZ2";
+            loop2200D2.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "XOSBQF7";
 
             //  Repeating STC
             loop2200D2.STC_ClaimLevelStatusInformation = new List<STC_ClaimLevelStatusInformation>();
@@ -279,7 +272,7 @@ namespace EdiFabric.Examples.X12.T277
             stc2.HealthCareClaimStatus_01 = new C043_HealthCareClaimStatus();
             stc2.HealthCareClaimStatus_01.HealthCareClaimStatusCategoryCode_01 = "F0";
             stc2.HealthCareClaimStatus_01.StatusCode_02 = "3";
-            stc2.Date_02 = "20050915";
+            stc2.Date_02 = "20250915";
             stc2.TotalSubmittedChargesForUnitWork_04 = "7599";
             stc2.MonetaryAmount_05 = "7599";
             loop2200D2.STC_ClaimLevelStatusInformation.Add(stc2);
@@ -289,7 +282,7 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D2.AllREF.REF_PayerClaimControlNumber = new REF_PayerClaimControlNumber();
             loop2200D2.AllREF.REF_PayerClaimControlNumber.ReferenceIdentificationQualifier_01 = "1K";
-            loop2200D2.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "0529675341";
+            loop2200D2.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "3801300915";
 
             loop2200D2.AllREF.REF_InstitutionalBillTypeIdentification = new REF_InstitutionalBillTypeIdentification();
             loop2200D2.AllREF.REF_InstitutionalBillTypeIdentification.ReferenceIdentificationQualifier_01 = "BLT";
@@ -297,12 +290,12 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200D2.AllREF.REF_PatientControlNumber = new REF_PatientControlNumber();
             loop2200D2.AllREF.REF_PatientControlNumber.ReferenceIdentificationQualifier_01 = "EJ";
-            loop2200D2.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "JO234567";
+            loop2200D2.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "GY482725";
 
             loop2200D2.DTP_ClaimServiceDate = new DTP_ClaimLevelServiceDate();
             loop2200D2.DTP_ClaimServiceDate.DateTimeQualifier_01 = "472";
             loop2200D2.DTP_ClaimServiceDate.DateTimePeriodFormatQualifier_02 = "RD8";
-            loop2200D2.DTP_ClaimServiceDate.DateTimePeriod_03 = "20050731-20050809";
+            loop2200D2.DTP_ClaimServiceDate.DateTimePeriod_03 = "20250731-20250809";
 
             //  End 2200D Loop
             loop2000D2.Loop2200D.Add(loop2200D2);
@@ -331,9 +324,9 @@ namespace EdiFabric.Examples.X12.T277
             loop2100C2.NM1_ProviderName = new NM1_ProviderName();
             loop2100C2.NM1_ProviderName.EntityIdentifierCode_01 = "1P";
             loop2100C2.NM1_ProviderName.EntityTypeQualifier_02 = "2";
-            loop2100C2.NM1_ProviderName.ResponseContactLastorOrganizationName_03 = "HOME HOSPITAL PHYSICIANS";
+            loop2100C2.NM1_ProviderName.ResponseContactLastorOrganizationName_03 = "MAPLE GROVE HOSPITAL";
             loop2100C2.NM1_ProviderName.IdentificationCodeQualifier_08 = "XX";
-            loop2100C2.NM1_ProviderName.ResponseContactIdentifier_09 = "1666666666";
+            loop2100C2.NM1_ProviderName.ResponseContactIdentifier_09 = "5359068017";
 
             //  End 2100C Loop
             loop2000C2.Loop2100C.Add(loop2100C2);
@@ -356,12 +349,12 @@ namespace EdiFabric.Examples.X12.T277
             loop2000D3.Loop2100D.NM1_SubscriberName = new NM1_SubscriberName_2();
             loop2000D3.Loop2100D.NM1_SubscriberName.EntityIdentifierCode_01 = "IL";
             loop2000D3.Loop2100D.NM1_SubscriberName.EntityTypeQualifier_02 = "1";
-            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "MANN";
-            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "JOHN";
+            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactLastorOrganizationName_03 = "OKAFOR";
+            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactFirstName_04 = "MARCO";
             loop2000D3.Loop2100D.NM1_SubscriberName.IdentificationCodeQualifier_08 = "MI";
-            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "345678901";
+            loop2000D3.Loop2100D.NM1_SubscriberName.ResponseContactIdentifier_09 = "554585404";
 
-            //  End 2100D Loop   
+            //  End 2100D Loop
 
             //  Repeating 2000E Loops
             loop2000D3.Loop2000E = new List<Loop_2000E_277>();
@@ -380,8 +373,8 @@ namespace EdiFabric.Examples.X12.T277
             loop2000E.Loop2100E.NM1_DependentName = new NM1_DependentName_2();
             loop2000E.Loop2100E.NM1_DependentName.EntityIdentifierCode_01 = "QC";
             loop2000E.Loop2100E.NM1_DependentName.EntityTypeQualifier_02 = "1";
-            loop2000E.Loop2100E.NM1_DependentName.ResponseContactLastorOrganizationName_03 = "MANN";
-            loop2000E.Loop2100E.NM1_DependentName.ResponseContactFirstName_04 = "JOSEPH";
+            loop2000E.Loop2100E.NM1_DependentName.ResponseContactLastorOrganizationName_03 = "OKAFOR";
+            loop2000E.Loop2100E.NM1_DependentName.ResponseContactFirstName_04 = "TOMAS";
 
             //  End 2100E Loop
 
@@ -393,7 +386,7 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200E.TRN_ClaimStatusTrackingNumber = new TRN_ClaimStatusTrackingNumber_2();
             loop2200E.TRN_ClaimStatusTrackingNumber.TraceTypeCode_01 = "2";
-            loop2200E.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "ABCXYC3";
+            loop2200E.TRN_ClaimStatusTrackingNumber.CurrentTransactionTraceNumber_02 = "VPJELU1";
 
             //  Repeating STC
             loop2200E.STC_ClaimLevelStatusInformation = new List<STC_ClaimLevelStatusInformation>();
@@ -403,7 +396,7 @@ namespace EdiFabric.Examples.X12.T277
             stc3.HealthCareClaimStatus_01.HealthCareClaimStatusCategoryCode_01 = "F2";
             stc3.HealthCareClaimStatus_01.StatusCode_02 = "88";
             stc3.HealthCareClaimStatus_01.EntityIdentifierCode_03 = "QC";
-            stc3.Date_02 = "20050612";
+            stc3.Date_02 = "20250612";
             stc3.TotalSubmittedChargesForUnitWork_04 = "150";
             stc3.MonetaryAmount_05 = "0";
             loop2200E.STC_ClaimLevelStatusInformation.Add(stc3);
@@ -413,11 +406,11 @@ namespace EdiFabric.Examples.X12.T277
 
             loop2200E.AllREF.REF_PayerClaimControlNumber = new REF_PayerClaimControlNumber();
             loop2200E.AllREF.REF_PayerClaimControlNumber.ReferenceIdentificationQualifier_01 = "1K";
-            loop2200E.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "051681010827";
+            loop2200E.AllREF.REF_PayerClaimControlNumber.MemberGrouporPolicyNumber_02 = "955043140119";
 
             loop2200E.AllREF.REF_PatientControlNumber = new REF_PatientControlNumber();
             loop2200E.AllREF.REF_PatientControlNumber.ReferenceIdentificationQualifier_01 = "EJ";
-            loop2200E.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "MA345678";
+            loop2200E.AllREF.REF_PatientControlNumber.MemberGrouporPolicyNumber_02 = "XW695209";
 
             //  Repeating 2220E Loops
             loop2200E.Loop2220E = new List<Loop_2220E_277>();
@@ -441,13 +434,13 @@ namespace EdiFabric.Examples.X12.T277
             stc.HealthCareClaimStatus_01.HealthCareClaimStatusCategoryCode_01 = "F2";
             stc.HealthCareClaimStatus_01.StatusCode_02 = "88";
             stc.HealthCareClaimStatus_01.EntityIdentifierCode_03 = "QC";
-            stc.Date_02 = "20050612";
+            stc.Date_02 = "20250612";
             loop2220E.STC_ServiceLineStatusInformation.Add(stc);
 
             loop2220E.DTP_ServiceLineDate = new DTP_ClaimLevelServiceDate();
             loop2220E.DTP_ServiceLineDate.DateTimeQualifier_01 = "472";
             loop2220E.DTP_ServiceLineDate.DateTimePeriodFormatQualifier_02 = "D8";
-            loop2220E.DTP_ServiceLineDate.DateTimePeriod_03 = "20050501";
+            loop2220E.DTP_ServiceLineDate.DateTimePeriod_03 = "20250501";
 
             //  End 2220E Loop
             loop2200E.Loop2220E.Add(loop2220E);

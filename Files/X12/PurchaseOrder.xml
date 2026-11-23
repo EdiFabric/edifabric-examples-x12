@@ -14,21 +14,21 @@
   <BEG>
     <TransactionSetPurposeCode_01>00</TransactionSetPurposeCode_01>
     <PurchaseOrderTypeCode_02>SA</PurchaseOrderTypeCode_02>
-    <PurchaseOrderNumber_03>XX-1234</PurchaseOrderNumber_03>
-    <Date_05>20170301</Date_05>
+    <PurchaseOrderNumber_03>XW-7847</PurchaseOrderNumber_03>
+    <Date_05>20250301</Date_05>
     <AcknowledgmentType_07>NA</AcknowledgmentType_07>
   </BEG>
   <PER>
     <PER>
       <ContactFunctionCode_01>BD</ContactFunctionCode_01>
-      <Name_02>ED SMITH</Name_02>
+      <Name_02>FELIX HARPER</Name_02>
       <CommunicationNumberQualifier_03>TE</CommunicationNumberQualifier_03>
-      <CommunicationNumber_04>8001234567</CommunicationNumber_04>
+      <CommunicationNumber_04>7205557180</CommunicationNumber_04>
     </PER>
   </PER>
   <TAX>
     <TAX>
-      <TaxIdentificationNumber_01>53247765</TaxIdentificationNumber_01>
+      <TaxIdentificationNumber_01>42565784</TaxIdentificationNumber_01>
       <LocationQualifier_02>SP</LocationQualifier_02>
       <LocationIdentifier_03>CA</LocationIdentifier_03>
       <TaxExemptCode_12>9</TaxExemptCode_12>
@@ -38,25 +38,25 @@
     <Loop_N1_850>
       <N1>
         <EntityIdentifierCode_01>BY</EntityIdentifierCode_01>
-        <Name_02>ABC AEROSPACE</Name_02>
+        <Name_02>COPPERLINE MANUFACTURING</Name_02>
         <IdentificationCodeQualifier_03>9</IdentificationCodeQualifier_03>
-        <IdentificationCode_04>1234567890101</IdentificationCode_04>
+        <IdentificationCode_04>3790178823833</IdentificationCode_04>
       </N1>
       <N2>
         <N2>
-          <Name_01>AIRCRAFT DIVISION</Name_01>
+          <Name_01>KESTREL AEROSTRUCTURES</Name_01>
         </N2>
       </N2>
       <N3>
         <N3>
-          <AddressInformation_01>2000 JET BLVD</AddressInformation_01>
+          <AddressInformation_01>88 FOUNDRY ROW</AddressInformation_01>
         </N3>
       </N3>
       <N4>
         <N4>
-          <CityName_01>FIGHTER TOWN</CityName_01>
+          <CityName_01>ASHLAND</CityName_01>
           <StateorProvinceCode_02>CA</StateorProvinceCode_02>
-          <PostalCode_03>98898</PostalCode_03>
+          <PostalCode_03>98710</PostalCode_03>
         </N4>
       </N4>
     </Loop_N1_850>
@@ -70,7 +70,7 @@
         <UnitPrice_04>36</UnitPrice_04>
         <BasisofUnitPriceCode_05>PE</BasisofUnitPriceCode_05>
         <ProductServiceIDQualifier_06>MG</ProductServiceIDQualifier_06>
-        <ProductServiceID_07>XYZ-1234</ProductServiceID_07>
+        <ProductServiceID_07>SKC-0726</ProductServiceID_07>
       </PO1>
       <MEA>
         <MEA>
@@ -91,7 +91,7 @@
             <Quantity_01>25</Quantity_01>
             <UnitorBasisforMeasurementCode_02>EA</UnitorBasisforMeasurementCode_02>
             <DateTimeQualifier_05>106</DateTimeQualifier_05>
-            <Date_06>20170615</Date_06>
+            <Date_06>20250615</Date_06>
           </SCH>
         </Loop_SCH_850>
       </SCHLoop>
